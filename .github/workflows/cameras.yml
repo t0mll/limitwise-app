@@ -1,0 +1,28 @@
+# Once a day, brings the Los Angeles part of data/cameras.json up to date from the city's public map, and
+# publishes it. If the city's map changes in a way the script doesn't know, the run fails and the list stays as it was.
+name: Los Angeles cameras
+on:
+  schedule:
+    - cron: "17 13 * * *"   # 5:17 or 6:17 am in Los Angeles
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -I tools/la.py --update data/cameras.json
+      - run: python3 -I tools/pages.py .   # the pages that list every camera
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "Limitwise data"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qam "Los Angeles cameras, $(TZ=America/Los_Angeles date +%F)"
+          git push -q
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
