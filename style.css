@@ -1,0 +1,45 @@
+/* Limitwise website: the Road sign look (guide-sign green, limit red, sign yellow), Overpass. */
+@font-face { font-family: "Overpass"; src: url("fonts/Overpass-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Overpass"; src: url("fonts/Overpass-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "Overpass"; src: url("fonts/Overpass-Black.ttf"); font-weight: 900; }
+:root { --green: #0B6B45; --red: #C8102E; --yellow: #FFC20E; --bg: #F2F3EF; --ink: #111614; --muted: #4B5550; --card: #fff; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0F1311; --ink: #F2F4F0; --muted: #A5AFA9; --card: #171C19; --green: #3FBF83; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 "Overpass", -apple-system, system-ui, sans-serif; }
+a { color: var(--green); }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 22px; }
+header.top { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 900; font-size: 22px; }
+.brand img { width: 36px; height: 36px; border-radius: 9px; }
+nav a { margin-left: 18px; text-decoration: none; font-weight: 700; }
+.hero { padding: 36px 0 18px; }
+.hero h1 { font-size: 44px; line-height: 1.1; font-weight: 900; margin: 0 0 14px; }
+.hero p { font-size: 20px; color: var(--muted); margin: 0 0 22px; }
+.sign { display: inline-flex; align-items: center; gap: 22px; background: #0B6B45; color: #fff; border-radius: 14px; padding: 18px 24px; box-shadow: inset 0 0 0 3px #0B6B45, inset 0 0 0 6px #fff; }
+.sign b { font-size: 64px; font-weight: 900; line-height: 1; }
+.roundel { width: 74px; height: 74px; border-radius: 50%; background: #fff; border: 9px solid var(--red); color: #111614; display: grid; place-items: center; font-weight: 900; font-size: 26px; }
+.section { padding: 26px 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.card { background: var(--card); border-radius: 14px; padding: 18px; }
+.card h3 { margin: 0 0 6px; font-size: 18px; }
+.card p { margin: 0; color: var(--muted); font-size: 16px; }
+.doc h1 { font-size: 34px; font-weight: 900; }
+.doc h2 { font-size: 21px; margin-top: 28px; }
+.updated { color: var(--muted); }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+td, th { text-align: left; padding: 8px 6px; border-bottom: 1px solid rgba(127,127,127,.25); vertical-align: top; }
+input[type=search] { width: 100%; font: inherit; color: var(--ink); background: var(--card); border: 2px solid rgba(127,127,127,.35); border-radius: 12px; padding: 12px 14px; }
+.button { display: inline-block; margin-top: 12px; background: #0B6B45; color: #fff; font-weight: 700; text-decoration: none; border-radius: 10px; padding: 11px 18px; }
+.langs a { white-space: nowrap; }
+.hero p.badge { color: #111614; font-size: 16px; }
+.counts { grid-template-columns: repeat(3, 1fr); }
+.counts .card { padding: 14px; }
+.counts h3 { font-size: 34px; line-height: 1.1; }
+.counts p { font-size: 14px; line-height: 1.35; }
+.mph { white-space: nowrap; }
+:lang(ko) { word-break: keep-all; }
+footer { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; color: var(--muted); font-size: 14px; padding: 30px 0 40px; }
+footer a { margin-left: 14px; }
+.badge { display: inline-block; background: var(--yellow); color: #111614; font-weight: 700; border-radius: 6px; padding: 2px 8px; font-size: 14px; }
